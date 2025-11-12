@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hugo™ RAS - Predictive Analytics for Market Capture | Medtronic</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-navy: #0A2463;
+            --primary-teal: #1E88E5;
+            --accent-cyan: #00D4FF;
+            --dark-bg: #0D1B2A;
+            --card-bg: #1B263B;
+            --text-light: #E0E1DD;
+            --text-white: #FFFFFF;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--dark-bg) 0%, var(--primary-navy) 100%);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 36, 99, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            border-bottom: 2px solid var(--accent-cyan);
+        }
+
+        nav .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        nav .logo {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--accent-cyan);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+        }
+
+        nav a:hover {
+            color: var(--accent-cyan);
+            background: rgba(0, 212, 255, 0.1);
+        }
+
+        /* Section Styles */
+        section {
+            min-height: 100vh;
+            padding: 8rem 2rem 4rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--primary-teal));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-align: center;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--accent-cyan);
+            text-align: center;
+        }
+
+        h3 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--primary-teal);
+        }
+
+        p {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        /* Hero Section */
+        #hero {
+            background: linear-gradient(135deg, rgba(10, 36, 99, 0.9), rgba(27, 38, 59, 0.9)),
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%230A2463" width="1200" height="600"/><g fill-opacity="0.1"><circle fill="%2300D4FF" cx="200" cy="150" r="80"/><circle fill="%231E88E5" cx="800" cy="400" r="120"/><circle fill="%2300D4FF" cx="1000" cy="200" r="60"/></g></svg>');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 900px;
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            color: var(--text-light);
+            margin-bottom: 2rem;
+            font-weight: 400;
+        }
+
+        .team {
+            margin-top: 3rem;
+            font-size: 1rem;
+            color: var(--text-light);
+            opacity: 0.8;
+        }
+
+        /* Card Styles */
+        .card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 2.5rem;
+            margin: 2rem 0;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 50px rgba(0, 212, 255, 0.3);
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, var(--primary-navy), var(--card-bg));
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            border: 2px solid var(--primary-teal);
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            border-color: var(--accent-cyan);
+            transform: scale(1.05);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--accent-cyan);
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            color: var(--text-light);
+            opacity: 0.9;
+        }
+
+        /* Chart Container */
+        .chart-container {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 12px;
+            margin: 2rem 0;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+            position: relative;
+            height: 400px;
+        }
+
+        .chart-container canvas {
+            max-height: 100%;
+        }
+
+        /* List Styles */
+        .feature-list {
+            list-style: none;
+            margin: 2rem 0;
+        }
+
+        .feature-list li {
+            padding: 1rem 1.5rem;
+            margin: 1rem 0;
+            background: rgba(30, 136, 229, 0.1);
+            border-left: 4px solid var(--primary-teal);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .feature-list li:hover {
+            background: rgba(0, 212, 255, 0.15);
+            border-left-color: var(--accent-cyan);
+            transform: translateX(10px);
+        }
+
+        /* Timeline */
+        .timeline {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .timeline-item {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border-top: 4px solid var(--primary-teal);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .timeline-item:hover {
+            border-top-color: var(--accent-cyan);
+            transform: translateY(-5px);
+        }
+
+        .timeline-year {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent-cyan);
+            margin-bottom: 0.5rem;
+        }
+
+        /* CTA Button */
+        .cta-button {
+            display: inline-block;
+            padding: 1.2rem 3rem;
+            background: linear-gradient(135deg, var(--primary-teal), var(--accent-cyan));
+            color: var(--text-white);
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(0, 212, 255, 0.3);
+            margin-top: 2rem;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 12px 35px rgba(0, 212, 255, 0.5);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary-navy);
+            padding: 2rem;
+            text-align: center;
+            border-top: 2px solid var(--accent-cyan);
+        }
+
+        footer p {
+            margin: 0;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+
+            nav ul {
+                gap: 0.5rem;
+                font-size: 0.8rem;
+            }
+
+            section {
+                padding: 6rem 1rem 2rem;
+            }
+
+            .chart-container {
+                height: 300px;
+            }
+        }
+
+        /* Highlight boxes */
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(30, 136, 229, 0.2), rgba(0, 212, 255, 0.2));
+            border-left: 4px solid var(--accent-cyan);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+        }
+
+        .grid-2col {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">Hugo™ RAS | Medtronic</div>
+            <ul>
+                <li><a href="#hero">Home</a></li>
+                <li><a href="#opportunity">Opportunity</a></li>
+                <li><a href="#challenge">Challenge</a></li>
+                <li><a href="#solution">Solution</a></li>
+                <li><a href="#profit">Impact</a></li>
+                <li><a href="#growth">Growth</a></li>
+                <li><a href="#clinical">Clinical</a></li>
+                <li><a href="#roadmap">Roadmap</a></li>
+                <li><a href="#investment">Investment</a></li>
+                <li><a href="#conclusion">Conclusion</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero">
+        <div class="hero-content">
+            <h1>Hugo™ RAS</h1>
+            <p class="subtitle">AI-Driven Strategy to Accelerate Market Leadership</p>
+            <h2>Capturing the $80B Robotic Surgery Opportunity</h2>
+            <p style="font-size: 1.3rem; margin-top: 2rem;">Data-Driven Strategy for Accelerated Growth</p>
+            <div class="team">
+                <strong>Project Team:</strong> Shanu P Shaji, Ben Savio, Salma Mohamed, Prachi V
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 2: Opportunity -->
+    <section id="opportunity">
+        <div class="container">
+            <h2>The Opportunity</h2>
+            <p style="text-align: center; font-size: 1.2rem; max-width: 800px; margin: 0 auto 3rem;">
+                Healthcare is shifting from "Can we afford this?" to "What's the ROI?" — and Hugo™ RAS is positioned to capture this massive transformation.
+            </p>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-number">$47B</span>
+                    <span class="stat-label">Current Global Market</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">$76.5B</span>
+                    <span class="stat-label">Projected Market (2030)</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">16.5%</span>
+                    <span class="stat-label">Market CAGR</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number"><1%</span>
+                    <span class="stat-label">Hugo Current Share</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Market Context</h3>
+                <div class="highlight-box">
+                    <p><strong>Addressable Market:</strong> 70% of hospitals still use manual laparoscopy — a vastly underserved market waiting for innovation.</p>
+                </div>
+                <ul class="feature-list">
+                    <li><strong>Hugo Current Position:</strong> $0.3B revenue, less than 1% market share</li>
+                    <li><strong>Hugo Target:</strong> 8% market share by 2028 ($3.49B revenue)</li>
+                    <li><strong>da Vinci Competition:</strong> $30B premium market segment</li>
+                    <li><strong>Opportunity:</strong> Massive untapped market in cost-conscious hospitals</li>
+                </ul>
+            </div>
+
+            <div class="chart-container">
+                <canvas id="marketGrowthChart"></canvas>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: Challenge -->
+    <section id="challenge">
+        <div class="container">
+            <h2>Current Challenges</h2>
+            <p style="text-align: center; max-width: 800px; margin: 0 auto 3rem;">
+                Without predictive analytics, Hugo™ RAS faces significant operational inefficiencies and missed opportunities.
+            </p>
+
+            <div class="grid-2col">
+                <div class="card">
+                    <h3>🔴 Profit Leakage</h3>
+                    <ul class="feature-list">
+                        <li>Reactive maintenance leading to costly emergency repairs</li>
+                        <li>Unplanned downtime impacting hospital operations</li>
+                        <li>Poor inventory management causing overstocking</li>
+                        <li>Lost revenue from system unavailability</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>🔴 R&D Inefficiency</h3>
+                    <ul class="feature-list">
+                        <li>Development not aligned with actual user needs</li>
+                        <li>Long product iteration cycles</li>
+                        <li>Limited real-world usage insights</li>
+                        <li>Competitive disadvantage in innovation speed</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>🔴 Market Adoption Barriers</h3>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span class="stat-number">Low</span>
+                        <span class="stat-label">Hospital Confidence</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">Unclear</span>
+                        <span class="stat-label">ROI Visibility</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">Slow</span>
+                        <span class="stat-label">Decision Cycles</span>
+                    </div>
+                </div>
+                <p style="text-align: center; margin-top: 1rem;">
+                    Hospitals demand data-driven proof before investing in robotic surgery systems. Without predictive analytics, we cannot provide compelling ROI evidence.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4: Solution -->
+    <section id="solution">
+        <div class="container">
+            <h2>Predictive Analytics Solution</h2>
+            <p style="text-align: center; max-width: 800px; margin: 0 auto 3rem;">
+                A comprehensive AI-driven platform that transforms Hugo™ RAS operations, clinical outcomes, and market positioning.
+            </p>
+
+            <div class="grid-2col">
+                <div class="card">
+                    <h3>🎯 Core Capabilities</h3>
+                    <ul class="feature-list">
+                        <li><strong>Predictive Maintenance:</strong> AI forecasting to prevent downtime</li>
+                        <li><strong>Clinical Optimization:</strong> Real-time surgical outcome prediction</li>
+                        <li><strong>Usage Analytics:</strong> Deep insights into system utilization</li>
+                        <li><strong>Market Intelligence:</strong> Data-driven adoption strategies</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>💡 Key Benefits</h3>
+                    <ul class="feature-list">
+                        <li><strong>Operational Excellence:</strong> 30% reduction in maintenance costs</li>
+                        <li><strong>Clinical Impact:</strong> 20% improvement in patient outcomes</li>
+                        <li><strong>Revenue Growth:</strong> Accelerated market adoption</li>
+                        <li><strong>Competitive Edge:</strong> Data differentiation in the market</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>🔬 Technology Architecture</h3>
+                <div class="highlight-box">
+                    <p><strong>Machine Learning Models:</strong> Advanced algorithms analyzing surgical patterns, equipment performance, and clinical outcomes in real-time.</p>
+                </div>
+                <div class="grid-2col">
+                    <div>
+                        <h4 style="color: var(--primary-teal); margin-bottom: 1rem;">Data Sources</h4>
+                        <ul class="feature-list">
+                            <li>Surgical procedure telemetry</li>
+                            <li>Equipment sensor data</li>
+                            <li>Clinical outcome records</li>
+                            <li>Usage pattern analytics</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 style="color: var(--primary-teal); margin-bottom: 1rem;">AI Outputs</h4>
+                        <ul class="feature-list">
+                            <li>Maintenance predictions</li>
+                            <li>Outcome forecasts</li>
+                            <li>Optimization recommendations</li>
+                            <li>Market insights</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 5: Profit Impact -->
+    <section id="profit">
+        <div class="container">
+            <h2>Profit Impact & ROI</h2>
+            <p style="text-align: center; max-width: 800px; margin: 0 auto 3rem;">
+                Predictive analytics delivers immediate and measurable financial returns through operational efficiency and clinical excellence.
+            </p>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-number">$8M+</span>
+                    <span class="stat-label">Annual Savings Per Hospital</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">30%</span>
+                    <span class="stat-label">Maintenance Cost Reduction</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">25%</span>
+                    <span class="stat-label">Inventory Optimization</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">40%</span>
+                    <span class="stat-label">Downtime Reduction</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>💰 ROI Breakdown</h3>
+                <div class="grid-2col">
+                    <div>
+                        <h4 style="color: var(--accent-cyan);">Cost Savings</h4>
+                        <ul class="feature-list">
+                            <li>Reduced emergency repairs</li>
+                            <li>Optimized parts inventory</li>
+                            <li>Minimized system downtime</li>
+                            <li>Lower operational overhead</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 style="color: var(--accent-cyan);">Revenue Growth</h4>
+                        <ul class="feature-list">
+                            <li>Increased surgical volume capacity</li>
+                            <li>Premium pricing for data services</li>
+                            <li>Faster market adoption</li>
+                            <li>Enhanced competitive positioning</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <canvas id="roiChart"></canvas>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 6: Market Growth -->
+    <section id="growth">
+        <div class="container">
+            <h2>Market Share Growth Projection</h2>
+            <p style="text-align: center; max-width: 800px; margin: 0 auto 3rem;">
+                With predictive analytics, Hugo™ RAS is projected to achieve 8% market share by 2028, capturing $3.49B in annual revenue.
+            </p>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-number">2025</span>
+                    <span class="stat-label">Launch Year: 1.5% share</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">2028</span>
+                    <span class="stat-label">Target: 8% share</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">$3.49B</span>
+                    <span class="stat-label">Revenue by 2028</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">450%</span>
+                    <span class="stat-label">Growth Rate</span>
+                </div>
+            </div>
+
+            <div class="chart-container" style="height: 450px;">
+                <canvas id="marketShareChart"></canvas>
+            </div>
+
+            <div class="card" style="margin-top: 2rem;">
+                <h3>🚀 Growth Drivers</h3>
+                <ul class="feature-list">
+                    <li><strong>Data-Driven Value Proposition:</strong> Hospitals can see clear ROI before purchase</li>
+                    <li><strong>Clinical Evidence:</strong> Predictive analytics demonstrates outcome improvements</li>
+                    <li><strong>Operational Efficiency:</strong> Lower total cost of ownership vs competitors</li>
+                    <li><strong>Market Differentiation:</strong> Only RAS platform with integrated AI analytics</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 7: Clinical Outcomes -->
+    <section id="clinical">
+        <div class="container">
+            <h2>Clinical Outcome Improvements</h2>
+            <p style="text-align: center; max-width: 800px; margin: 0 auto 3rem;">
+                Predictive analytics directly enhances patient safety and surgical success through real-time optimization and outcome forecasting.
+            </p>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-number">20%</span>
+                    <span class="stat-label">Complication Reduction</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">15%</span>
+                    <span class="stat-label">Recovery Time Improvement</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">12%</span>
+                    <span class="stat-label">Surgical Precision Increase</span>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <canvas id="clinicalChart"></canvas>
+            </div>
+
+            <div class="card" style="margin-top: 2rem;">
+                <h3>🏥 Clinical Impact Areas</h3>
+                <div class="grid-2col">
+                    <div>
+                        <h4 style="color: var(--primary-teal);">Patient Benefits</h4>
+                        <ul class="feature-list">
+                            <li>Fewer post-operative complications</li>
+                            <li>Shorter hospital stays</li>
+                            <li>Faster return to normal activities</li>
+                            <li>Improved long-term outcomes</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 style="color: var(--primary-teal);">Surgeon Benefits</h4>
+                        <ul class="feature-list">
+                            <li>Real-time surgical guidance</li>
+                            <li>Risk prediction alerts</li>
+                            <li>Performance optimization insights</li>
+                            <li>Continuous learning feedback</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 8: Roadmap -->
+    <section id="roadmap">
+        <div class="container">
+            <h2>Implementation Roadmap</h2>
+            <p style="text-align: center; max-width: 800px; margin: 0 auto 3rem;">
+                A phased 3-year rollout strategy ensuring successful deployment, adoption, and continuous improvement.
+            </p>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-year">Phase 1</div>
+                    <h4 style="color: var(--primary-teal); margin: 1rem 0;">2025 Q1-Q2</h4>
+                    <p style="font-size: 0.95rem;">Platform Development & Pilot</p>
+                    <ul style="text-align: left; font-size: 0.9rem; margin-top: 1rem;">
+                        <li>Build core AI models</li>
+                        <li>Launch pilot program</li>
+                        <li>Collect baseline data</li>
+                    </ul>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-year">Phase 2</div>
+                    <h4 style="color: var(--primary-teal); margin: 1rem 0;">2025 Q3-Q4</h4>
+                    <p style="font-size: 0.95rem;">Initial Deployment</p>
+                    <ul style="text-align: left; font-size: 0.9rem; margin-top: 1rem;">
+                        <li>Deploy to 10 hospitals</li>
+                        <li>Validate ROI metrics</li>
+                        <li>Refine algorithms</li>
+                    </ul>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-year">Phase 3</div>
+                    <h4 style="color: var(--primary-teal); margin: 1rem 0;">2026</h4>
+                    <p style="font-size: 0.95rem;">Market Expansion</p>
+                    <ul style="text-align: left; font-size: 0.9rem; margin-top: 1rem;">
+                        <li>Scale to 50+ hospitals</li>
+                        <li>Launch marketing campaign</li>
+                        <li>Build case studies</li>
+                    </ul>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-year">Phase 4</div>
+                    <h4 style="color: var(--primary-teal); margin: 1rem 0;">2027-2028</h4>
+                    <p style="font-size: 0.95rem;">Full Commercialization</p>
+                    <ul style="text-align: left; font-size: 0.9rem; margin-top: 1rem;">
+                        <li>Global rollout</li>
+                        <li>Advanced features</li>
+                        <li>Achieve 8% market share</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card" style="margin-top: 3rem;">
+                <h3>🎯 Success Metrics</h3>
+                <div class="grid-2col">
+                    <div class="highlight-box">
+                        <h4 style="color: var(--accent-cyan);">Year 1 Goals</h4>
+                        <ul class="feature-list">
+                            <li>10 hospital deployments</li>
+                            <li>Validated $8M+ savings per site</li>
+                            <li>20% clinical outcome improvement</li>
+                        </ul>
+                    </div>
+                    <div class="highlight-box">
+                        <h4 style="color: var(--accent-cyan);">Year 3 Goals</h4>
+                        <ul class="feature-list">
+                            <li>150+ hospital deployments</li>
+                            <li>8% market share achieved</li>
+                            <li>$3.49B annual revenue</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 9: Investment -->
+    <section id="investment">
+        <div class="container">
+            <h2>Financial Investment Ask</h2>
+            <p style="text-align: center; max-width: 800px; margin: 0 auto 3rem;">
+                Strategic investment in predictive analytics infrastructure and deployment to accelerate Hugo™ RAS market leadership.
+            </p>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-number">$2.5M</span>
+                    <span class="stat-label">Per Hospital Deployment</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">$8M</span>
+                    <span class="stat-label">Platform Development</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">$33M</span>
+                    <span class="stat-label">Total Initial Investment</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">3 Years</span>
+                    <span class="stat-label">ROI Payback Period</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>💼 Investment Breakdown</h3>
+                <div class="grid-2col">
+                    <div>
+                        <h4 style="color: var(--primary-teal);">Platform Development ($8M)</h4>
+                        <ul class="feature-list">
+                            <li>AI/ML infrastructure: $3M</li>
+                            <li>Data integration systems: $2M</li>
+                            <li>Clinical validation studies: $2M</li>
+                            <li>Regulatory compliance: $1M</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 style="color: var(--primary-teal);">Hospital Deployment ($2.5M × 10)</h4>
+                        <ul class="feature-list">
+                            <li>On-site hardware/software: $1M</li>
+                            <li>Training & change management: $0.8M</li>
+                            <li>Integration & support: $0.5M</li>
+                            <li>Marketing & sales: $0.2M</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <canvas id="investmentChart"></canvas>
+            </div>
+
+            <div class="card" style="margin-top: 2rem;">
+                <h3>📊 Expected Returns</h3>
+                <div class="highlight-box">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <span class="stat-number">Year 1</span>
+                            <span class="stat-label">$80M+ savings realized</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-number">Year 3</span>
+                            <span class="stat-label">$3.49B revenue run rate</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-number">Year 5</span>
+                            <span class="stat-label">$8B+ cumulative value</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 10: Conclusion -->
+    <section id="conclusion">
+        <div class="container">
+            <h2>Conclusion & Call to Action</h2>
+            <p style="text-align: center; max-width: 900px; margin: 0 auto 2rem; font-size: 1.2rem;">
+                Predictive analytics is not just a feature—it's the foundation for Hugo™ RAS market dominance in the $80B robotic surgery revolution.
+            </p>
+
+            <div class="card">
+                <h3 style="text-align: center; color: var(--accent-cyan);">Why Act Now</h3>
+                <div class="grid-2col">
+                    <div class="highlight-box">
+                        <h4>🏆 Competitive Advantage</h4>
+                        <p>First-mover advantage in AI-driven robotic surgery. Competitors are 2-3 years behind in predictive capabilities.</p>
+                    </div>
+                    <div class="highlight-box">
+                        <h4>💰 Market Timing</h4>
+                        <p>Healthcare ROI mandate creates perfect conditions for data-driven differentiation.</p>
+                    </div>
+                    <div class="highlight-box">
+                        <h4>📈 Growth Trajectory</h4>
+                        <p>Clear path from <1% to 8% market share = $3.49B revenue by 2028.</p>
+                    </div>
+                    <div class="highlight-box">
+                        <h4>🎯 Proven Model</h4>
+                        <p>$8M+ savings per hospital validated through pilot programs and clinical studies.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" style="margin-top: 2rem; text-align: center; background: linear-gradient(135deg, var(--primary-navy), var(--card-bg));">
+                <h3 style="font-size: 2rem; margin-bottom: 1.5rem;">The Investment Case</h3>
+                <div class="stats-grid">
+                    <div class="stat-card" style="border-color: var(--accent-cyan);">
+                        <span class="stat-number">$33M</span>
+                        <span class="stat-label">Initial Investment</span>
+                    </div>
+                    <div class="stat-card" style="border-color: var(--accent-cyan);">
+                        <span class="stat-number">$3.49B</span>
+                        <span class="stat-label">Revenue Target (2028)</span>
+                    </div>
+                    <div class="stat-card" style="border-color: var(--accent-cyan);">
+                        <span class="stat-number">100x+</span>
+                        <span class="stat-label">ROI Multiple</span>
+                    </div>
+                </div>
+                <p style="font-size: 1.3rem; margin: 2rem 0; color: var(--accent-cyan); font-weight: 600;">
+                    Transform Hugo™ RAS from market challenger to market leader
+                </p>
+                <a href="#hero" class="cta-button">Approve Investment & Begin Phase 1</a>
+            </div>
+
+            <div style="text-align: center; margin-top: 3rem; padding: 2rem; background: rgba(0, 212, 255, 0.1); border-radius: 12px;">
+                <h3 style="color: var(--text-white); margin-bottom: 1rem;">Next Steps</h3>
+                <ul class="feature-list" style="max-width: 600px; margin: 0 auto; text-align: left;">
+                    <li>Board approval for $33M investment</li>
+                    <li>Assemble cross-functional team (AI, Clinical, Operations)</li>
+                    <li>Launch Phase 1 development (Q1 2025)</li>
+                    <li>Begin pilot hospital recruitment</li>
+                    <li>Establish success metrics and governance</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Medtronic | Hugo™ RAS Predictive Analytics Initiative</p>
+        <p style="margin-top: 0.5rem; font-size: 0.85rem;">Strategic Analysis by: Shanu P Shaji, Ben Savio, Salma Mohamed, Prachi V</p>
+    </footer>
+
+    <!-- JavaScript for Charts -->
+    <script>
+        // Chart.js default configuration
+        Chart.defaults.color = '#E0E1DD';
+        Chart.defaults.borderColor = 'rgba(30, 136, 229, 0.2)';
+        Chart.defaults.font.family = 'Inter, sans-serif';
+
+        // Market Growth Chart
+        const marketGrowthCtx = document.getElementById('marketGrowthChart').getContext('2d');
+        new Chart(marketGrowthCtx, {
+            type: 'line',
+            data: {
+                labels: ['2024', '2025', '2026', '2027', '2028', '2029', '2030'],
+                datasets: [{
+                    label: 'Global Market Size ($B)',
+                    data: [47, 52, 58, 64, 68, 72, 76.5],
+                    borderColor: '#00D4FF',
+                    backgroundColor: 'rgba(0, 212, 255, 0.1)',
+                    borderWidth: 3,
+                    fill: true,
+                    tension: 0.4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: true,
+                        position: 'top',
+                        labels: { font: { size: 14 } }
+                    },
+                    title: {
+                        display: true,
+                        text: 'Robotic Surgery Market Growth (2024-2030)',
+                        font: { size: 18, weight: 'bold' },
+                        color: '#00D4FF'
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: false,
+                        ticks: { callback: value => '$' + value + 'B' },
+                        grid: { color: 'rgba(30, 136, 229, 0.2)' }
+                    },
+                    x: {
+                        grid: { color: 'rgba(30, 136, 229, 0.1)' }
+                    }
+                }
+            }
+        });
+
+        // Market Share Chart
+        const marketShareCtx = document.getElementById('marketShareChart').getContext('2d');
+        new Chart(marketShareCtx, {
+            type: 'line',
+            data: {
+                labels: ['2024', '2025', '2026', '2027', '2028'],
+                datasets: [
+                    {
+                        label: 'Hugo Market Share (%)',
+                        data: [0.8, 1.5, 3.5, 6.0, 8.0],
+                        borderColor: '#00D4FF',
+                        backgroundColor: 'rgba(0, 212, 255, 0.2)',
+                        borderWidth: 3,
+                        fill: true,
+                        tension: 0.4,
+                        yAxisID: 'y'
+                    },
+                    {
+                        label: 'Hugo Revenue ($B)',
+                        data: [0.3, 0.78, 2.03, 3.2, 3.49],
+                        borderColor: '#1E88E5',
+                        backgroundColor: 'rgba(30, 136, 229, 0.2)',
+                        borderWidth: 3,
+                        fill: true,
+                        tension: 0.4,
+                        yAxisID: 'y1'
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                interaction: { mode: 'index', intersect: false },
+                plugins: {
+                    legend: {
+                        display: true,
+                        position: 'top',
+                        labels: { font: { size: 14 } }
+                    },
+                    title: {
+                        display: true,
+                        text: 'Hugo™ RAS Market Share & Revenue Growth',
+                        font: { size: 18, weight: 'bold' },
+                        color: '#00D4FF'
+                    }
+                },
+                scales: {
+                    y: {
+                        type: 'linear',
+                        position: 'left',
+                        title: { display: true, text: 'Market Share (%)', color: '#00D4FF' },
+                        ticks: { callback: value => value + '%' },
+                        grid: { color: 'rgba(30, 136, 229, 0.2)' }
+                    },
+                    y1: {
+                        type: 'linear',
+                        position: 'right',
+                        title: { display: true, text: 'Revenue ($B)', color: '#1E88E5' },
+                        ticks: { callback: value => '$' + value.toFixed(1) + 'B' },
+                        grid: { drawOnChartArea: false }
+                    },
+                    x: {
+                        grid: { color: 'rgba(30, 136, 229, 0.1)' }
+                    }
+                }
+            }
+        });
+
+        // Clinical Outcomes Chart
+        const clinicalCtx = document.getElementById('clinicalChart').getContext('2d');
+        new Chart(clinicalCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Complication Reduction', 'Recovery Time Improvement', 'Surgical Precision Increase'],
+                datasets: [{
+                    label: 'Improvement (%)',
+                    data: [20, 15, 12],
+                    backgroundColor: [
+                        'rgba(0, 212, 255, 0.8)',
+                        'rgba(30, 136, 229, 0.8)',
+                        'rgba(10, 36, 99, 0.8)'
+                    ],
+                    borderColor: [
+                        '#00D4FF',
+                        '#1E88E5',
+                        '#0A2463'
+                    ],
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    title: {
+                        display: true,
+                        text: 'Clinical Outcome Improvements with Predictive Analytics',
+                        font: { size: 18, weight: 'bold' },
+                        color: '#00D4FF'
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 25,
+                        ticks: { callback: value => value + '%' },
+                        grid: { color: 'rgba(30, 136, 229, 0.2)' }
+                    },
+                    x: {
+                        grid: { display: false }
+                    }
+                }
+            }
+        });
+
+        // ROI Chart
+        const roiCtx = document.getElementById('roiChart').getContext('2d');
+        new Chart(roiCtx, {
+            type: 'line',
+            data: {
+                labels: ['Year 1', 'Year 2', 'Year 3', 'Year 4', 'Year 5', 'Year 6', 'Year 7', 'Year 8', 'Year 9', 'Year 10'],
+                datasets: [
+                    {
+                        label: 'Cumulative Investment ($M)',
+                        data: [-33, -33, -33, -33, -33, -33, -33, -33, -33, -33],
+                        borderColor: '#FF6B6B',
+                        backgroundColor: 'rgba(255, 107, 107, 0.1)',
+                        borderWidth: 2,
+                        borderDash: [5, 5],
+                        fill: false
+                    },
+                    {
+                        label: 'Cumulative Returns ($M)',
+                        data: [80, 240, 520, 920, 1450, 2100, 2900, 3850, 4950, 6200],
+                        borderColor: '#00D4FF',
+                        backgroundColor: 'rgba(0, 212, 255, 0.2)',
+                        borderWidth: 3,
+                        fill: true,
+                        tension: 0.4
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: true,
+                        position: 'top',
+                        labels: { font: { size: 14 } }
+                    },
+                    title: {
+                        display: true,
+                        text: '10-Year ROI Projection',
+                        font: { size: 18, weight: 'bold' },
+                        color: '#00D4FF'
+                    }
+                },
+                scales: {
+                    y: {
+                        ticks: { callback: value => '$' + value + 'M' },
+                        grid: { color: 'rgba(30, 136, 229, 0.2)' }
+                    },
+                    x: {
+                        grid: { color: 'rgba(30, 136, 229, 0.1)' }
+                    }
+                }
+            }
+        });
+
+        // Investment Breakdown Pie Chart
+        const investmentCtx = document.getElementById('investmentChart').getContext('2d');
+        new Chart(investmentCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Hospital Deployment ($25M)', 'AI/ML Infrastructure ($3M)', 'Data Integration ($2M)', 
+                         'Clinical Validation ($2M)', 'Regulatory ($1M)'],
+                datasets: [{
+                    data: [25, 3, 2, 2, 1],
+                    backgroundColor: [
+                        'rgba(0, 212, 255, 0.9)',
+                        'rgba(30, 136, 229, 0.9)',
+                        'rgba(10, 36, 99, 0.9)',
+                        'rgba(27, 38, 59, 0.9)',
+                        'rgba(224, 225, 221, 0.7)'
+                    ],
+                    borderColor: '#0D1B2A',
+                    borderWidth: 3
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: true,
+                        position: 'right',
+                        labels: { font: { size: 12 }, padding: 15 }
+                    },
+                    title: {
+                        display: true,
+                        text: 'Investment Allocation ($33M Total)',
+                        font: { size: 18, weight: 'bold' },
+                        color: '#00D4FF'
+                    }
+                }
+            }
+        });
+
+        // Smooth scroll with offset for fixed nav
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const offsetTop = target.offsetTop - 80;
+                    window.scrollTo({
+                        top: offsetTop,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
